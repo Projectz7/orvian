@@ -182,3 +182,8 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 26.2 DiGest filtra obras por status '3-Aprovado'/'7-Concluído' (commit 030d6e1)
 - [x] 26.3 ORVIAN filtra obras pelo mesmo status (commit 247d334)
 - [x] 26.4 Deploys Vercel READY
+
+### Etapa 27 — Menu em dois grupos (09/12)
+- [x] 27.1 Ações (verde): Lançar, Controle, Apresentação, Relatórios, Configurações — 5 botões no rodapé mobile
+- [x] 27.2 Visualização (azul): Início, Dashboard, Histórico, Planejamento, Diário, Obras, Serviços, Custos, Provisionamento — via menu "Mais"
+- [x] 27.3 Sidebar desktop com os dois grupos separados por cor; validado no navegador
