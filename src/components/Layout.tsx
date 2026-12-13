@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import {
   Home, BarChart3, Presentation, CalendarDays, Image, PlusCircle, BookOpen, CheckSquare,
-  Building2, Settings, FileDown, Cog, Menu, X, Wallet, PiggyBank, MoreHorizontal, Eye, Zap,
+  Building2, Settings, FileDown, Cog, Menu, X, Wallet, PiggyBank, MoreHorizontal, Eye, Zap, Ruler,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { EmpresaService } from "@/lib/orvianService";
@@ -29,6 +29,7 @@ const visualizacao: Item[] = [
   { to: "/cadastros", label: "Serviços da Obra", icon: Settings, short: "Serviços" },
   { to: "/custos", label: "Custos do Projeto", icon: Wallet, short: "Custos" },
   { to: "/provisionamento", label: "Provisionamento", icon: PiggyBank, short: "Prov." },
+  { to: "/medicao", label: "Medição de Obra", icon: Ruler, short: "Medição" },
 ];
 
 function Brand() {

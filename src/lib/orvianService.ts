@@ -362,6 +362,49 @@ export const CustosService = {
 };
 
 // ============================================================
+// MEDIÇÃO FÍSICO-FINANCEIRA
+// ============================================================
+export const MedicoesService = {
+  async list(empresaId: string | null, obraId?: string | null): Promise<any[]> {
+    let q = supabase.from('orv_medicoes' as any).select('*').order('codigo_item');
+    if (empresaId) q = q.eq('empresa_id', empresaId);
+    if (obraId) q = q.eq('obra_id', obraId);
+    const { data, error } = await q;
+    if (error) throw error;
+    return data || [];
+  },
+  async importarItens(empresaId: string, obraId: string): Promise<number> {
+    const { data: itens, error } = await supabase.rpc('listar_itens_aprovados_obra' as any, { p_obra_id: obraId });
+    if (error) throw error;
+    for (const it of (itens || []) as any[]) {
+      const { data: existe } = await supabase.from('orv_medicoes' as any)
+        .select('id').eq('obra_id', obraId).eq('codigo_item', it.codigo).maybeSingle();
+      if (!existe) {
+        await supabase.from('orv_medicoes' as any).insert({
+          empresa_id: empresaId, obra_id: obraId, codigo_item: it.codigo,
+          descricao: it.descricao, frente: it.frente || 'LT', unidade: 'un',
+          qtd_contratada: it.quantidade, valor_unitario: it.valor_unitario,
+          valor_orcamento: it.valor_total, status: 'em_execucao',
+        });
+      }
+    }
+    return (itens || []).length;
+  },
+  async create(m: any, empresaId: string | null): Promise<any> {
+    const { data, error } = await supabase.from('orv_medicoes' as any)
+      .insert({ ...m, empresa_id: empresaId }).select().single();
+    if (error) throw error;
+    return data;
+  },
+  async update(id: string, patch: any) {
+    await supabase.from('orv_medicoes' as any).update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id);
+  },
+  async remove(id: string) {
+    await supabase.from('orv_medicoes' as any).delete().eq('id', id);
+  },
+};
+
+// ============================================================
 // CONFIGURAÇÕES DA APRESENTAÇÃO (capa, legenda, cores)
 // ============================================================
 export const ConfigService = {
