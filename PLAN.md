@@ -187,3 +187,10 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 27.1 Ações (verde): Lançar, Controle, Apresentação, Relatórios, Configurações — 5 botões no rodapé mobile
 - [x] 27.2 Visualização (azul): Início, Dashboard, Histórico, Planejamento, Diário, Obras, Serviços, Custos, Provisionamento — via menu "Mais"
 - [x] 27.3 Sidebar desktop com os dois grupos separados por cor; validado no navegador
+
+### Etapa 28 — Medição de Obra (13/12)
+- [x] 28.1 Migration `orv_medicoes` (itens, qtd contratada/executada/acumulada, valores, data) + RLS
+- [x] 28.2 RPC `listar_itens_aprovados_obra` lê `data->client->propostaItens` de orçamentos aprovados
+- [x] 28.3 Aba Medição (grupo Visualização): importar itens aprovados, lançar medição por período, acumular
+- [x] 28.4 Boletim: contratado, medido, desconto de sinal 15%, líquido + download
+- [x] 28.5 Deploy Vercel READY
