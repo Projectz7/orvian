@@ -194,3 +194,9 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 28.3 Aba Medição (grupo Visualização): importar itens aprovados, lançar medição por período, acumular
 - [x] 28.4 Boletim: contratado, medido, desconto de sinal 15%, líquido + download
 - [x] 28.5 Deploy Vercel READY
+
+### Etapa 29 — Sem percentual fixo de sinal (13/12)
+- [x] 29.1 Diagnóstico Fonte Nova: cliente pagou R$ 18.934,95 (100%) no caixa; 15% era só da planilha exemplo
+- [x] 29.2 RPC `adiantamento_recebido_obra` soma entradas reais em `lancamentos_caixa` (tabela existente)
+- [x] 29.3 Boletim usa adiantamento real do caixa, sem 15% engessado
+- [x] 29.4 Deploy Vercel READY
