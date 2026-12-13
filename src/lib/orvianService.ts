@@ -402,6 +402,12 @@ export const MedicoesService = {
   async remove(id: string) {
     await supabase.from('orv_medicoes' as any).delete().eq('id', id);
   },
+  // Adiantamento/pagamento real vindo do fluxo de caixa (DiGest) — sem percentual fixo
+  async adiantamento(obraId: string): Promise<number> {
+    const { data, error } = await supabase.rpc('adiantamento_recebido_obra' as any, { p_obra_id: obraId });
+    if (error) throw error;
+    return Number(data || 0);
+  },
 };
 
 // ============================================================

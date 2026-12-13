@@ -19,9 +19,15 @@ export default function MedicaoPage() {
   const [msg, setMsg] = useState('');
   const [novo, setNovo] = useState({ codigo: '', descricao: '', frente: 'LT', unidade: 'un', qtd: '1', valor: '0' });
   const [lanc, setLanc] = useState<Record<string, { qtd: string; obs: string; data: string }>>({});
+  const [adiantamento, setAdiantamento] = useState(0);
 
   useEffect(() => { ObrasService.list(empresaId).then(setObras); }, [empresaId]);
-  const load = async () => { if (obraId) setItens(await MedicoesService.list(empresaId, obraId)); else setItens([]); };
+  const load = async () => {
+    if (obraId) {
+      const [lista, ad] = await Promise.all([MedicoesService.list(empresaId, obraId), MedicoesService.adiantamento(obraId)]);
+      setItens(lista); setAdiantamento(ad);
+    } else { setItens([]); setAdiantamento(0); }
+  };
   useEffect(() => { load(); }, [obraId, empresaId]);
 
   const importar = async () => {
@@ -62,14 +68,14 @@ export default function MedicaoPage() {
 
   const totalContratado = itens.reduce((s, i) => s + num(i.valor_orcamento), 0);
   const totalMedido = itens.reduce((s, i) => s + num(i.valor_acumulado), 0);
-  const sinal = totalMedido * 0.15;
+  const sinal = adiantamento;
   const liquido = totalMedido - sinal;
 
   const boletim = () => {
     if (!obraId) return;
     let txt = 'BOLETIM DE MEDIÇÃO — ' + (obras.find(o => o.id === obraId)?.nome || '') + '\n\n';
     itens.forEach(i => { txt += `${i.codigo_item} | ${i.descricao} | ${num(i.qtd_acumulada)}/${num(i.qtd_contratada)} ${i.unidade} | ${brl(num(i.valor_acumulado))}\n`; });
-    txt += `\nTotal medido: ${brl(totalMedido)}\n(-) Sinal 15%: ${brl(sinal)}\nTotal líquido: ${brl(liquido)}\n`;
+    txt += `\nTotal medido: ${brl(totalMedido)}\n(-) Adiantamento recebido (caixa): ${brl(sinal)}\nTotal líquido a receber: ${brl(liquido)}\n`;
     const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = 'boletim_medicao.txt'; a.click(); URL.revokeObjectURL(url);
@@ -100,7 +106,7 @@ export default function MedicaoPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <Card><CardContent className="p-4"><div className="text-xl font-bold">{brl(totalContratado)}</div><div className="text-xs text-muted-foreground">Contratado</div></CardContent></Card>
             <Card><CardContent className="p-4"><div className="text-xl font-bold text-emerald-600">{brl(totalMedido)}</div><div className="text-xs text-muted-foreground">Medido acumulado</div></CardContent></Card>
-            <Card><CardContent className="p-4"><div className="text-xl font-bold text-amber-600">{brl(sinal)}</div><div className="text-xs text-muted-foreground">Sinal (15%)</div></CardContent></Card>
+            <Card><CardContent className="p-4"><div className="text-xl font-bold text-amber-600">{brl(sinal)}</div><div className="text-xs text-muted-foreground">Adiantamento recebido (caixa)</div></CardContent></Card>
             <Card><CardContent className="p-4"><div className="text-xl font-bold">{brl(liquido)}</div><div className="text-xs text-muted-foreground">Líquido</div></CardContent></Card>
           </div>
 
