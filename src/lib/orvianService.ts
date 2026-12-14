@@ -314,6 +314,17 @@ export const EmpresaService = {
   },
 };
 
+// Serviços espelho (etapa principal) criados automaticamente no controle
+export const ServicosExecucaoService = {
+  async list(empresaId: string | null, obraId: string): Promise<any[]> {
+    const { data, error } = await supabase.from('orv_servicos' as any)
+      .select('id, nome, obra_id, empresa_id, modelo_acompanhamento')
+      .eq('obra_id', obraId).is('deleted_at', null);
+    if (error) throw error;
+    return data || [];
+  },
+};
+
 // ============================================================
 // CUSTOS — orv_custos (projetado) + lancamentos_caixa (real/DiGest)
 // ============================================================

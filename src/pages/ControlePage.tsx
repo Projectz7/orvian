@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ObrasService, ServicosObraService, EtapasService } from '@/lib/orvianService';
+import { ObrasService, ServicosObraService, ServicosExecucaoService, EtapasService } from '@/lib/orvianService';
 import { supabase } from '@/integrations/supabase/client';
 import type { Obra, Proposta, Servico, Etapa } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,17 @@ export default function ControlePage() {
   const [controle, setControle] = useState<Record<string, any>>({});
 
   useEffect(() => { ObrasService.list(empresaId).then(setObras); }, [empresaId]);
-  useEffect(() => { if (obraId) ServicosObraService.listByObraId(empresaId, obraId).then(setServicos); else setServicos([]); }, [obraId, empresaId]);
+  useEffect(() => {
+    if (!obraId) { setServicos([]); return; }
+    Promise.all([
+      ServicosObraService.listByObraId(empresaId, obraId),
+      ServicosExecucaoService.list(empresaId, obraId),
+    ]).then(([aprovados, execucao]) => {
+      const map = new Map<string, any>();
+      [...aprovados, ...execucao].forEach((s: any) => map.set(s.nome, s));
+      setServicos(Array.from(map.values()));
+    });
+  }, [obraId, empresaId]);
   useEffect(() => {
     if (servicoId) {
       EtapasService.listByServico(servicoId, empresaId).then(async (ets) => {
