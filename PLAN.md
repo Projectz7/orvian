@@ -200,3 +200,10 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 29.2 RPC `adiantamento_recebido_obra` soma entradas reais em `lancamentos_caixa` (tabela existente)
 - [x] 29.3 Boletim usa adiantamento real do caixa, sem 15% engessado
 - [x] 29.4 Deploy Vercel READY
+
+### Etapa 30 — Controle básico automático (14/12)
+- [x] 30.1 Migration: `orv_garantir_etapa_principal` cria etapa principal + controle ao vincular serviço aprovado
+- [x] 30.2 Serviço finalizado no PreciCalc (obra concluída) entra como 100%/concluído
+- [x] 30.3 `vincular_servico_obra` cria espelho em `orv_servicos` + etapa principal
+- [x] 30.4 Controle de Execução mostra serviços aprovados + espelhos (básico); Planejamento/Custos para avançado
+- [x] 30.5 Teste validado: "Arquibancada Urgente" → etapa concluída 100%
