@@ -214,3 +214,9 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 31.3 Backfill: serviços aprovados viraram tarefas no plano da obra
 - [x] 31.4 Validado: "Arquibancada Urgente" aparece no PlanSeven como concluída 100%
 - [x] 31.5 Deploy Vercel READY
+
+### Etapa 32 — Itens da proposta como subtarefas (14/12)
+- [x] 32.1 Trigger `trg_budget_itens_tarefas` dispara RPC `orv_itens_para_tarefas` na aprovação
+- [x] 32.2 Cada item da tabela de itens do PreciCalc vira subtarefa em `plano_tarefas` (tabela existente)
+- [x] 32.3 Validado: 9 itens do orçamento "Remoção, Instalação e Manutenção" viraram subtarefas no PlanSeven
+- [x] 32.4 Nenhuma tabela nova — apenas tabelas compartilhadas
