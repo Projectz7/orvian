@@ -207,3 +207,10 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 30.3 `vincular_servico_obra` cria espelho em `orv_servicos` + etapa principal
 - [x] 30.4 Controle de Execução mostra serviços aprovados + espelhos (básico); Planejamento/Custos para avançado
 - [x] 30.5 Teste validado: "Arquibancada Urgente" → etapa concluída 100%
+
+### Etapa 31 — Conexão com PlanSeven (14/12)
+- [x] 31.1 Verificado: `plano_tarefas`/`planos` JÁ EXISTEM (PlanSeven) — nenhuma tabela nova criada
+- [x] 31.2 RPC `orv_garantir_tarefa_planseven` usa tabelas existentes, com `etapa_id`/`servico_id` já presentes
+- [x] 31.3 Backfill: serviços aprovados viraram tarefas no plano da obra
+- [x] 31.4 Validado: "Arquibancada Urgente" aparece no PlanSeven como concluída 100%
+- [x] 31.5 Deploy Vercel READY
