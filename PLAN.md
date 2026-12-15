@@ -220,3 +220,9 @@ Orvian é o app de planejamento e controle de obras do ecossistema P7Store. Gere
 - [x] 32.2 Cada item da tabela de itens do PreciCalc vira subtarefa em `plano_tarefas` (tabela existente)
 - [x] 32.3 Validado: 9 itens do orçamento "Remoção, Instalação e Manutenção" viraram subtarefas no PlanSeven
 - [x] 32.4 Nenhuma tabela nova — apenas tabelas compartilhadas
+
+### Etapa 33 — Novo ícone (14/12)
+- [x] 33.1 Novo ícone (capacete, checklist, gráfico, texto Orivan) em `public/logo-completo.png`, `icons/icon-192x192.png` e `icon-512x512.png`
+- [x] 33.2 PWA manifest corrigido (nome ORVIAN, tema azul-marinho)
+- [x] 33.3 Loja P7Store usa a logo oficial do ORVIAN
+- [x] 33.4 Deploy ORVIAN e P7Store READY; validado HTTP da logo (1254×1254)
